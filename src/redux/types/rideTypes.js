@@ -1,0 +1,11 @@
+export const GET_RIDES = 'GET_RIDES';
+export const GET_RIDE = 'GET_RIDE';
+export const RIDE_ERROR = 'RIDE_ERROR';
+export const CREATE_RIDE = 'CREATE_RIDE';
+export const REQUEST_RIDE = 'REQUEST_RIDE';
+export const ACCEPT_PASSENGER = 'ACCEPT_PASSENGER';
+export const COMPLETE_RIDE = 'COMPLETE_RIDE';
+export const CANCEL_RIDE = 'CANCEL_RIDE';
+export const GET_USER_RIDES = 'GET_USER_RIDES';
+export const GET_RIDE_REQUESTS = 'GET_RIDE_REQUESTS';
+export const UPDATE_RIDE_REQUEST_STATUS = 'UPDATE_RIDE_REQUEST_STATUS';

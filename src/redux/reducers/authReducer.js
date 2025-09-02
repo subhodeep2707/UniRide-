@@ -1,0 +1,77 @@
+import {
+  REGISTER_SUCCESS,
+  REGISTER_FAIL,
+  USER_LOADED,
+  AUTH_ERROR,
+  LOGIN_SUCCESS,
+  LOGIN_FAIL,
+  LOGOUT,
+  VERIFY_EMAIL_SUCCESS,
+  VERIFY_EMAIL_FAIL,
+  PASSWORD_RESET_SUCCESS,
+  PASSWORD_RESET_FAIL
+} from '../types/authTypes';
+
+const initialState = {
+  token: localStorage.getItem('token'),
+  isAuthenticated: null,
+  loading: true,
+  user: null,
+  error: {}
+};
+
+export default function(state = initialState, action) {
+  const { type, payload } = action;
+
+  switch (type) {
+    case USER_LOADED:
+      return {
+        ...state,
+        isAuthenticated: true,
+        loading: false,
+        user: payload
+      };
+    case REGISTER_SUCCESS:
+      return {
+        ...state,
+        loading: false,
+        user: payload
+      };
+    case LOGIN_SUCCESS:
+      localStorage.setItem('token', payload.token);
+      return {
+        ...state,
+        token: payload.token,
+        isAuthenticated: true,
+        loading: false
+      };
+    case VERIFY_EMAIL_SUCCESS:
+      return {
+        ...state,
+        loading: false,
+        user: payload
+      };
+    case PASSWORD_RESET_SUCCESS:
+      return {
+        ...state,
+        loading: false
+      };
+    case REGISTER_FAIL:
+    case AUTH_ERROR:
+    case LOGIN_FAIL:
+    case LOGOUT:
+    case VERIFY_EMAIL_FAIL:
+    case PASSWORD_RESET_FAIL:
+      localStorage.removeItem('token');
+      return {
+        ...state,
+        token: null,
+        isAuthenticated: false,
+        loading: false,
+        user: null,
+        error: payload
+      };
+    default:
+      return state;
+  }
+}
